@@ -159,8 +159,12 @@ export function useScrollProgress(ref: RefObject<HTMLElement | null>, cb: (p: nu
       raf = 0;
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
-  const p = (raw || "/").split("?")[0].replace(/\/+$/, "");
-      cbr.current(p);
+  const p = clamp(
+  mode === "pinned"
+    ? -r.top / Math.max(1, r.height - vh)
+    : (vh - r.top) / (vh + r.height)
+);
+cbr.current(p);
     };
     const on = () => {
       if (!raf) raf = requestAnimationFrame(run);
