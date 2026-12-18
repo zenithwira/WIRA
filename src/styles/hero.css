@@ -1,0 +1,398 @@
+/* ==========================================================
+   HERO — The Aperture
+   Prefix: ap-   (isolated from legacy .wira-hero* rules)
+   ========================================================== */
+.ap-hero {
+  background:
+    radial-gradient(ellipse 52% 66% at 72% 46%, rgba(49, 83, 206, 0.13), transparent 72%),
+    linear-gradient(112deg, #111318 0%, #10151f 52%, #14203f 100%);
+}
+.ap-hero::after {
+  /* hands the hero over to the darkness of the next chapter */
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 22%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, #0a0c11 92%);
+}
+.ap-hero__grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: calc(var(--nav-h) + 1rem);
+  padding-bottom: 2.5rem;
+}
+.ap-hero__visual {
+  order: -1;
+}
+.ap-hero__copy {
+  max-width: 40rem;
+}
+.ap-hero__kicker {
+  margin: 0 0 1.4rem;
+  font-size: 0.67rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(183, 193, 204, 0.75);
+}
+.ap-hero__title {
+  font-size: clamp(2.5rem, 10.4vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  font-weight: 800;
+}
+.ap-line {
+  display: block;
+}
+.ap-hero__accent {
+  font-size: 1.07em;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.05em;
+  line-height: 1.04;
+  margin-left: -0.02em;
+  color: var(--color-silver);
+}
+.ap-hero__lead {
+  margin-top: clamp(1.75rem, 3.6vw, 3.1rem);
+  max-width: 29rem;
+  font-size: clamp(0.97rem, 1.2vw, 1.13rem);
+  line-height: 1.75;
+  color: rgba(222, 228, 236, 0.76);
+}
+.ap-hero__cta {
+  margin-top: clamp(1.75rem, 3.4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.ap-hero__cta .btn {
+  width: 100%;
+}
+.ap-hero__foot {
+  display: none;
+  align-items: center;
+  gap: 1rem;
+  margin-top: clamp(2.75rem, 5vw, 4.5rem);
+}
+.ap-hero__foot .mono {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: rgba(183, 193, 204, 0.55);
+}
+
+@media (min-width: 640px) {
+  .ap-hero__cta {
+    flex-direction: row;
+    gap: 1rem;
+  }
+  .ap-hero__cta .btn {
+    width: auto;
+  }
+}
+@media (min-width: 768px) {
+  .ap-hero__title {
+    font-size: clamp(3.4rem, 7vw, 5rem);
+  }
+  .ap-hero__foot {
+    display: flex;
+  }
+}
+@media (min-width: 1024px) {
+  .ap-hero__grid {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: 1rem;
+    padding-top: calc(var(--nav-h) + 2rem);
+    padding-bottom: 2rem;
+  }
+  .ap-hero__visual {
+    order: 0;
+  }
+  .ap-hero__title {
+    font-size: clamp(3rem, 4.85vw, 5.35rem);
+  }
+  .ap-hero__kicker {
+    margin-bottom: 1.9rem;
+  }
+}
+
+/* ----------------------------- stage ------------------------------ */
+.ap-stage {
+  position: relative;
+  width: 100%;
+}
+.ap-view {
+  position: relative;
+  width: 100%;
+  height: clamp(15.5rem, 31svh, 22rem);
+}
+@media (min-width: 640px) {
+  .ap-view {
+    height: clamp(22rem, 44svh, 30rem);
+  }
+}
+@media (min-width: 1024px) {
+  .ap-view {
+    height: min(74svh, 46rem);
+  }
+}
+.ap-glow {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(49, 83, 206, 0.12), transparent 70%);
+}
+.ap-canvas-host {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: ap-fade 1.6s var(--ease-wira) 0.1s both;
+}
+html.intro-active .ap-canvas-host {
+  animation-play-state: paused;
+}
+@keyframes ap-fade {
+  to {
+    opacity: 1;
+  }
+}
+.ap-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+.ap-fallback {
+  width: 100%;
+  height: 100%;
+}
+
+/* --------------------------- hotspots ----------------------------- */
+.ap-nodes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ap-node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 1s var(--ease-wira);
+  transition-delay: calc(var(--i, 0) * 160ms);
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+.ap-stage.is-live .ap-node,
+.ap-stage[data-gl="none"] .ap-node {
+  opacity: 1;
+}
+.ap-node__dot {
+  position: absolute;
+  inset: 0.6rem;
+  border-radius: 50%;
+  border: 1px solid rgba(183, 193, 204, 0.55);
+  background: rgba(17, 19, 24, 0.6);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition: transform 0.5s var(--ease-wira), background-color 0.4s, border-color 0.4s, box-shadow 0.5s;
+}
+.ap-node__dot::after {
+  /* idle invitation: a slow, quiet ripple */
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid rgba(95, 132, 255, 0.7);
+  opacity: 0;
+  animation: ap-ripple 3.6s ease-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.9s);
+}
+.ap-node.is-active .ap-node__dot::after {
+  animation: none;
+}
+@keyframes ap-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70%,
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+.ap-node:hover .ap-node__dot {
+  transform: scale(1.14);
+  border-color: #eef0f3;
+}
+.ap-node.is-active .ap-node__dot {
+  background: var(--color-cobalt);
+  border-color: #8fa8ff;
+  box-shadow: 0 0 0 5px rgba(49, 83, 206, 0.2), 0 0 26px rgba(49, 83, 206, 0.65);
+}
+.ap-node__n {
+  position: relative;
+  font-size: 0.58rem;
+  letter-spacing: 0.04em;
+  color: #eef0f3;
+}
+.ap-node__tip {
+  position: absolute;
+  right: calc(100% - 0.35rem);
+  top: 50%;
+  transform: translate(8px, -50%);
+  white-space: nowrap;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #eef0f3;
+  background: rgba(17, 19, 24, 0.86);
+  padding: 0.45rem 0.7rem;
+  border: 1px solid rgba(183, 193, 204, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s, transform 0.5s var(--ease-wira);
+}
+.ap-node:hover .ap-node__tip,
+.ap-node:focus-visible .ap-node__tip {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+@media (hover: none) {
+  .ap-node__tip {
+    display: none;
+  }
+}
+/* No-WebGL fallback: fixed positions along the rim */
+.ap-node--static {
+  transition-delay: 0s;
+  transform: translate(-50%, -50%);
+}
+.ap-node--static:nth-child(1) { left: 88%; top: 24%; }
+.ap-node--static:nth-child(2) { left: 96%; top: 50%; }
+.ap-node--static:nth-child(3) { left: 88%; top: 76%; }
+
+/* ---------------------------- caption ----------------------------- */
+.ap-caption {
+  min-height: 4.6rem;
+  margin-top: 0.5rem;
+  max-width: 21rem;
+}
+@media (min-width: 1024px) {
+  .ap-caption {
+    position: absolute;
+    left: 0;
+    bottom: 0.5rem;
+    margin: 0;
+    z-index: 4;
+    max-width: 15.5rem;
+  }
+}
+.ap-caption__inner {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.ap-caption__inner.is-in {
+  animation: ap-caption-in 0.8s var(--ease-wira) both;
+}
+@keyframes ap-caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ap-caption__label {
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-silver);
+}
+.ap-caption__label span {
+  color: #6f8fff;
+}
+.ap-caption__text {
+  margin-top: 0.55rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: rgba(222, 228, 236, 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-canvas-host {
+    animation: none;
+    opacity: 1;
+  }
+  .ap-node,
+  .ap-node__dot,
+  .ap-node__tip {
+    transition: none;
+  }
+  .ap-node__dot::after {
+    animation: none;
+  }
+  .ap-caption__inner.is-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- small screens: the hero should land inside the first viewport ---- */
+@media (max-width: 639px) {
+  .ap-hero__grid {
+    padding-top: calc(var(--nav-h) + 0.25rem);
+    padding-bottom: 1.5rem;
+    gap: 0;
+  }
+  .ap-view {
+    height: clamp(14rem, 29svh, 20rem);
+  }
+  .ap-caption {
+    min-height: 3.6rem;
+    margin: 0 0 1.4rem;
+    max-width: none;
+  }
+  .ap-caption__text {
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .ap-hero__kicker {
+    display: none;
+  }
+  .ap-hero__lead {
+    margin-top: 1.4rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .ap-hero__cta {
+    margin-top: 1.5rem;
+    gap: 0.6rem;
+  }
+  .ap-hero__cta .btn {
+    --h: 3.1rem;
+  }
+}
