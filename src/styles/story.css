@@ -1,0 +1,165 @@
+/* ==========================================================
+   STORY — Chaos to Clarity      Prefix: tr-
+   ========================================================== */
+.tr-story {
+  background: #0a0c11;
+}
+.tr-sticky {
+  background: #0a0c11;
+}
+.tr-canvas-host {
+  position: absolute;
+  inset: 0;
+}
+.tr-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.tr-fallback {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #0a0c11;
+}
+/* handover from the hero + legibility for the copy */
+.tr-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, #0a0c11 0, rgba(10, 12, 17, 0) 14%),
+    linear-gradient(to top, rgba(10, 12, 17, 0.92) 0, rgba(10, 12, 17, 0) 46%),
+    linear-gradient(90deg, rgba(10, 12, 17, 0.72) 0, rgba(10, 12, 17, 0) 48%);
+}
+@media (min-width: 1024px) {
+  .tr-shade {
+    background:
+      linear-gradient(to bottom, #0a0c11 0, rgba(10, 12, 17, 0) 14%),
+      linear-gradient(to top, rgba(10, 12, 17, 0.55) 0, rgba(10, 12, 17, 0) 24%),
+      linear-gradient(90deg, rgba(10, 12, 17, 0.82) 0, rgba(10, 12, 17, 0.35) 34%, rgba(10, 12, 17, 0) 56%);
+  }
+}
+.tr-grid {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding-top: calc(var(--nav-h) + 1rem);
+  padding-bottom: 1.75rem;
+}
+@media (min-width: 1024px) {
+  .tr-grid {
+    align-items: center;
+    padding-bottom: 2.5rem;
+  }
+}
+.tr-copy {
+  width: 100%;
+  max-width: 30rem;
+}
+.tr-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.24em;
+  color: rgba(183, 193, 204, 0.55);
+  margin-bottom: 1.1rem;
+}
+.tr-title {
+  font-size: clamp(1.45rem, 2.2vw, 2.1rem);
+  line-height: 1.1;
+  max-width: 16ch;
+  opacity: 0.92;
+}
+.tr-chapters {
+  position: relative;
+  margin-top: clamp(1.5rem, 4vh, 3.25rem);
+  min-height: 11.5rem;
+}
+@media (min-width: 1024px) {
+  .tr-chapters {
+    min-height: 16rem;
+  }
+}
+.tr-chapter {
+  position: absolute;
+  inset: 0 0 auto 0;
+  transition: opacity 0.8s var(--ease-wira), transform 0.8s var(--ease-wira);
+}
+.tr-chapter.is-on {
+  opacity: 1;
+  transform: none;
+}
+.tr-chapter.is-past {
+  opacity: 0;
+  transform: translateY(-14px);
+  pointer-events: none;
+}
+.tr-chapter.is-next {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+.tr-chapter__label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-silver);
+  margin-bottom: 1rem;
+}
+.tr-chapter__label span {
+  color: #6f8fff;
+}
+.tr-chapter__text {
+  font-size: clamp(1.7rem, 3.1vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  max-width: 14ch;
+}
+.tr-tagline {
+  margin-top: 1.4rem;
+  font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+  color: var(--color-silver);
+}
+.tr-progress {
+  margin-top: clamp(1.5rem, 3vh, 2.5rem);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.tr-progress__rail {
+  flex: 1;
+  height: 1px;
+  background: rgba(183, 193, 204, 0.2);
+  overflow: hidden;
+}
+.tr-progress__bar {
+  height: 100%;
+  background: var(--color-cobalt);
+  transform-origin: left;
+}
+.tr-progress .mono {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: rgba(183, 193, 204, 0.55);
+}
+@media (max-width: 480px) {
+  .tr-progress .mono {
+    display: none;
+  }
+  .tr-chapter__text {
+    max-width: 16ch;
+  }
+}
+.tr-static {
+  background: #0a0c11;
+}
+.tr-static__art {
+  position: relative;
+  min-height: 26rem;
+  border-radius: 14px;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tr-chapter {
+    transition: none;
+  }
+}
