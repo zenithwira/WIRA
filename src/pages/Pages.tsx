@@ -683,12 +683,12 @@ export function Pricing() {
         </div>
       </section>
 
-      <section className="border-y border-cobalt/10 bg-deep/60 py-[var(--space-section)]" aria-labelledby="comparison-title">
+      <section className="border-y border-silver/10 bg-deep/60 py-[var(--space-section)]" aria-labelledby="comparison-title">
         <div className="wrap">
           <Reveal>
             <h2 id="comparison-title" className="h-section max-w-3xl">Compare the <span className="serif text-silver">scope.</span></h2>
           </Reveal>
-          <div className="mt-10 overflow-x-auto rounded-[var(--radius-panel)] border border-cobalt/15">
+          <div className="mt-10 overflow-x-auto rounded-[var(--radius-panel)] border border-silver/15">
             <table className="w-full min-w-[650px] border-collapse text-left text-sm">
               <thead className="bg-navy/45 text-ivory">
                 <tr>
