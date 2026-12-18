@@ -683,7 +683,7 @@ export function Pricing() {
         </div>
       </section>
 
-      <section className="border-y border-silver/10 bg-deep/60 py-[var(--space-section)]" aria-labelledby="comparison-title">
+      <section className="border-y border-cobalt/10 bg-deep/60 py-[var(--space-section)]" aria-labelledby="comparison-title">
         <div className="wrap">
           <Reveal>
             <h2 id="comparison-title" className="h-section max-w-3xl">Compare the <span className="serif text-silver">scope.</span></h2>
