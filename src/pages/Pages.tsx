@@ -618,7 +618,7 @@ export function Pricing() {
           </Reveal>
 
           <div className="grid items-stretch gap-5 lg:grid-cols-3">
-            <article className="grid grid-rows-[minmax(4.5rem,auto)_5.5rem_minmax(5rem,auto)_3rem_auto_1fr] rounded-[var(--radius-panel)] border border-silver/15 bg-deep/45 p-6 sm:p-8">
+            <article className="relative grid grid-rows-[minmax(4.5rem,auto)_5.5rem_minmax(5rem,auto)_3rem_auto_1fr] rounded-[var(--radius-panel)] border border-cobalt/70 bg-cobalt/[0.07] p-6 sm:p-8">
               <h3 className="h-display min-h-[4.5rem] text-2xl sm:text-3xl">Manufacturer Starter</h3>
               <div className="flex min-h-[5.5rem] flex-col justify-start">
                 <p className="text-sm text-silver/70">Starting from</p>
@@ -660,7 +660,7 @@ export function Pricing() {
               </div>
             </article>
 
-            <article className="grid grid-rows-[minmax(4.5rem,auto)_5.5rem_minmax(5rem,auto)_3rem_auto_1fr] rounded-[var(--radius-panel)] border border-silver/15 bg-deep/45 p-6 sm:p-8">
+            <article className="relative grid grid-rows-[minmax(4.5rem,auto)_5.5rem_minmax(5rem,auto)_3rem_auto_1fr] rounded-[var(--radius-panel)] border border-cobalt/70 bg-cobalt/[0.07] p-6 sm:p-8">
               <h3 className="h-display min-h-[4.5rem] text-2xl sm:text-3xl">Advanced Custom Experience</h3>
               <div className="flex min-h-[5.5rem] flex-col justify-start">
                 <p className="text-sm text-silver/70">Investment</p>
