@@ -213,7 +213,7 @@ export function Pricing() {
                 className={`grid grid-rows-[minmax(4.5rem,auto)_5.5rem_minmax(5rem,auto)_5rem_3rem_auto_1fr] rounded-[var(--radius-panel)] border p-6 sm:p-8 ${
                   i === 1
                     ? "relative border-cobalt/70 bg-cobalt/[0.07]"
-                    : "border-silver/15 bg-deep/45"
+                    : "border-cobalt/15 bg-deep/45"
                 }`}
               >
                 <h3 className="h-display min-h-[4.5rem] text-2xl sm:text-3xl">
@@ -231,7 +231,7 @@ export function Pricing() {
                   {p.text}
                 </p>
 
-                <div className="flex min-h-[5rem] flex-col justify-center border-y border-silver/15 py-3">
+                <div className="flex min-h-[5rem] flex-col justify-center border-y border-cobalt/15 py-3">
                   <p className="text-xs uppercase tracking-[0.14em] text-silver/70">
                     Estimated delivery
                   </p>
@@ -253,7 +253,7 @@ export function Pricing() {
                   className={`mt-8 border-t pt-6 ${
                     i === 1
                       ? "border-cobalt/30"
-                      : "border-silver/15"
+                      : "border-cobalt/15"
                   }`}
                 >
                   <h4 className="font-display text-sm font-bold text-ivory">
