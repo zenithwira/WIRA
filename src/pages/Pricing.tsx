@@ -34,41 +34,116 @@ const PACKAGE_FEATURES = [
 
 
 
-const PACKAGES = [
-  {
-    key: "starter" as const,
-    name: "Manufacturer Starter",
-    priceLabel: "Starting from",
-    price: "PKR 39,000",
-    text: "A professional digital foundation for manufacturers establishing or improving their online presence.",
-    cta: "Discuss Starter",
-    heading: "What's included",
-    items: ["Up to 5 website pages", "Up to 30 product listings", "Up to 4 images per product", "Product catalogue management and enquiry routes", "Basic copywriting and SEO", "1 consolidated revision round", "30 days bug-fix support"],
-    details: "Includes product catalogue management through Sanity's Free plan, limited to product content and images within the plan's available capabilities and limits; product-specific WhatsApp enquiry links; email contact; basic technical SEO foundations; and basic copywriting based on facts supplied and verified by the client.",
-  },
-  {
-    key: "business" as const,
-    name: "Manufacturer Business",
-    priceLabel: "Starting from",
-    price: "PKR 79,000",
-    text: "A broader digital presence for manufacturers with larger catalogues and more extensive business information.",
-    cta: "Discuss Business",
-    heading: "What's included",
-    items: ["Up to 10 website pages", "Up to 45 product listings", "Up to 6 images per product", "Product catalogue management and enquiry routes", "Basic copywriting and SEO", "2 consolidated revision rounds", "30 days bug-fix support"],
-    details: "Includes product catalogue management through Sanity's Free plan, limited to product content and images within the plan's available capabilities and limits; one agreed domain and standard website hosting covered by WIRA for the first 12 months; product-specific WhatsApp enquiry links; email contact; basic technical SEO foundations; and basic copywriting based on facts supplied and verified by the client.",
-  },
-  {
-    key: "advanced" as const,
-    name: "Advanced Custom Experience",
-    priceLabel: "Investment",
-    price: "Custom Pricing",
-    text: "A tailored engagement for manufacturers who need specialist functionality, advanced product experiences or custom integrations.",
-    cta: "Discuss a Custom Project",
-    heading: "Defined around your project",
-    items: ["Custom page and catalogue scope", "Tailored product experiences", "Advanced functionality as scoped", "CMS and enquiry foundations", "Basic copywriting and SEO", "3 consolidated revision rounds", "30 days bug-fix support"],
-    details: "Advanced projects are quoted individually. WIRA covers one agreed domain and standard website hosting for the first 12 months. The proposal will define page and catalogue limits, Sanity Free product-editing scope, integrations, custom functionality, delivery estimate, revision boundaries and any additional third-party costs before work begins.",
-  },
-];
+function PackageDetails({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <details className="group border-t border-silver/15 py-4">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-ivory marker:hidden [&::-webkit-details-marker]:hidden">
+        <span>{title}</span>
+        <span aria-hidden className="grid h-8 w-8 flex-none place-items-center rounded-full border border-silver/25 text-lg text-silver transition-transform group-open:rotate-45">+</span>
+      </summary>
+      <div className="pb-2 pt-4 text-sm leading-relaxed text-silver/80">{children}</div>
+    </details>
+  );
+}
+
+export function Pricing() {
+  return (
+    <>
+      <section className="relative overflow-hidden pb-20 pt-[calc(var(--nav-h)+7rem)] sm:pb-28 sm:pt-[calc(var(--nav-h)+9rem)]">
+        <div aria-hidden className="absolute inset-0 -z-10">
+          <div className="bg-grid absolute inset-0 opacity-35 [mask-image:radial-gradient(70%_70%_at_70%_20%,#000,transparent)]" />
+          <div className="absolute -right-[12%] -top-[35%] h-[95%] w-[65%] rounded-full bg-navy/70 blur-[130px]" />
+          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-noir to-transparent" />
+        </div>
+        <div className="wrap">
+          <Reveal delay={80} as="h1" className="h-display mt-7 max-w-5xl text-balance text-[clamp(2.8rem,7.5vw,7rem)]">
+            Digital solutions, <span className="serif font-normal text-silver">thoughtfully priced.</span>
+          </Reveal>
+          <Reveal delay={160}>
+            <p className="lead mt-8 max-w-2xl">Every manufacturer has different requirements. Our engagements are shaped around clear scope, considered design and practical functionality. Choose a starting point or discuss a tailored solution.</p>
+          </Reveal>
+          <Reveal delay={220} className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Link to="/contact" className="btn btn-primary">Discuss Your Project <Arrow /></Link>
+            <a href="#packages" className="btn btn-ghost">Explore Packages</a>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="packages" className="pb-[var(--space-section)]" aria-labelledby="packages-title">
+        <div className="wrap">
+          <Reveal className="mb-12 grid gap-5 border-b border-silver/15 pb-8 sm:grid-cols-12 sm:items-end">
+            <div className="sm:col-span-8">
+              <h2 id="packages-title" className="h-section">A considered starting point for <span className="serif text-silver">what comes next.</span></h2>
+            </div>
+            <p className="text-sm leading-relaxed text-silver/70 sm:col-span-4">All prices are starting prices. Final scope and quotation are confirmed in writing before work begins.</p>
+          </Reveal>
+
+          <div className="grid items-stretch gap-5 lg:grid-cols-3">
+            <article className="grid grid-rows-[minmax(4.5rem,auto)_5.5rem_minmax(5rem,auto)_3rem_auto_1fr] rounded-[var(--radius-panel)] border border-silver/15 bg-deep/45 p-6 sm:p-8">
+              <h3 className="h-display min-h-[4.5rem] text-2xl sm:text-3xl">Manufacturer Starter</h3>
+              <div className="flex min-h-[5.5rem] flex-col justify-start">
+                <p className="text-sm text-silver/70">Starting from</p>
+                <p className="mt-1 font-display text-4xl font-extrabold tracking-tight text-ivory">PKR 39,000</p>
+              </div>
+              <p className="mt-4 min-h-[5rem] text-sm leading-relaxed text-silver/80">A professional digital foundation for manufacturers establishing or improving their online presence.</p>
+              <Link to="/contact" className="btn btn-ghost mt-0 min-h-12 w-full self-start">Discuss Starter <Arrow /></Link>
+              <div className="mt-8 border-t border-silver/15 pt-6">
+                <h4 className="font-display text-sm font-bold text-ivory">What's included</h4>
+                <ul className="mt-4 grid grid-rows-7 gap-3 text-sm text-silver/85">
+                  {["Up to 5 website pages", "Up to 30 product listings", "Up to 4 images per product", "Product catalogue management and enquiry routes", "Basic copywriting and SEO", "1 consolidated revision round", "30 days bug-fix support"].map(x => <li key={x} className="flex min-h-9 items-start gap-3"><span className="mt-[0.65em] h-px w-3 flex-none bg-cobalt" />{x}</li>)}
+                </ul>
+              </div>
+              <div className="mt-7 self-end">
+                <PackageDetails title="View full package details">
+                  Includes product catalogue management through Sanity's Free plan, limited to product content and images within the plan's available capabilities and limits; product-specific WhatsApp enquiry links; email contact; basic technical SEO foundations; and basic copywriting based on facts supplied and verified by the client.
+                </PackageDetails>
+              </div>
+            </article>
+
+            <article className="relative grid grid-rows-[minmax(4.5rem,auto)_5.5rem_minmax(5rem,auto)_3rem_auto_1fr] rounded-[var(--radius-panel)] border border-cobalt/70 bg-cobalt/[0.07] p-6 sm:p-8">
+              <h3 className="h-display min-h-[4.5rem] text-2xl sm:text-3xl">Manufacturer Business</h3>
+              <div className="flex min-h-[5.5rem] flex-col justify-start">
+                <p className="text-sm text-silver/70">Starting from</p>
+                <p className="mt-1 font-display text-4xl font-extrabold tracking-tight text-ivory">PKR 79,000</p>
+              </div>
+              <p className="mt-4 min-h-[5rem] text-sm leading-relaxed text-silver/80">A broader digital presence for manufacturers with larger catalogues and more extensive business information.</p>
+              <Link to="/contact" className="btn btn-primary mt-0 min-h-12 w-full self-start">Discuss Business <Arrow /></Link>
+              <div className="mt-8 border-t border-cobalt/30 pt-6">
+                <h4 className="font-display text-sm font-bold text-ivory">What's included</h4>
+                <ul className="mt-4 grid grid-rows-7 gap-3 text-sm text-silver/85">
+                  {["Up to 10 website pages", "Up to 45 product listings", "Up to 6 images per product", "Product catalogue management and enquiry routes", "Basic copywriting and SEO", "2 consolidated revision rounds", "30 days bug-fix support"].map(x => <li key={x} className="flex min-h-9 items-start gap-3"><span className="mt-[0.65em] h-px w-3 flex-none bg-cobalt" />{x}</li>)}
+                </ul>
+              </div>
+              <div className="mt-7 self-end">
+                <PackageDetails title="View full package details">
+                  Includes product catalogue management through Sanity's Free plan, limited to product content and images within the plan's available capabilities and limits; one agreed domain and standard website hosting covered by WIRA for the first 12 months; product-specific WhatsApp enquiry links; email contact; basic technical SEO foundations; and basic copywriting based on facts supplied and verified by the client.
+                </PackageDetails>
+              </div>
+            </article>
+
+            <article className="grid grid-rows-[minmax(4.5rem,auto)_5.5rem_minmax(5rem,auto)_3rem_auto_1fr] rounded-[var(--radius-panel)] border border-silver/15 bg-deep/45 p-6 sm:p-8">
+              <h3 className="h-display min-h-[4.5rem] text-2xl sm:text-3xl">Advanced Custom Experience</h3>
+              <div className="flex min-h-[5.5rem] flex-col justify-start">
+                <p className="text-sm text-silver/70">Investment</p>
+                <p className="mt-1 font-display text-4xl font-extrabold tracking-tight text-ivory">Custom Pricing</p>
+              </div>
+              <p className="mt-4 min-h-[5rem] text-sm leading-relaxed text-silver/80">A tailored engagement for manufacturers who need specialist functionality, advanced product experiences or custom integrations.</p>
+              <Link to="/contact" className="btn btn-ghost mt-0 min-h-12 w-full self-start">Discuss a Custom Project <Arrow /></Link>
+              <div className="mt-8 border-t border-silver/15 pt-6">
+                <h4 className="font-display text-sm font-bold text-ivory">Defined around your project</h4>
+                <ul className="mt-4 grid grid-rows-7 gap-3 text-sm text-silver/85">
+                  {["Custom page and catalogue scope", "Tailored product experiences", "Advanced functionality as scoped", "CMS and enquiry foundations", "Basic copywriting and SEO", "3 consolidated revision rounds", "30 days bug-fix support"].map(x => <li key={x} className="flex min-h-9 items-start gap-3"><span className="mt-[0.65em] h-px w-3 flex-none bg-cobalt" />{x}</li>)}
+                </ul>
+              </div>
+              <div className="mt-7 self-end">
+                <PackageDetails title="View full package details">
+                  Advanced projects are quoted individually. WIRA covers one agreed domain and standard website hosting for the first 12 months. The proposal will define page and catalogue limits, Sanity Free product-editing scope, integrations, custom functionality, delivery estimate, revision boundaries and any additional third-party costs before work begins.
+                </PackageDetails>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
 
 const STEPS = [
   ["01", "Discovery", "Understand your business, products and objectives."],
