@@ -157,19 +157,19 @@ const STEPS: [string, string, string][] = [
 
 function Details({ children }: { children: ReactNode }) {
   return (
-    <details className="group border-t border-silver/15 py-3">
+    <details className="group border-t border-silver/15 py-4">
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-ivory marker:hidden [&::-webkit-details-marker]:hidden">
         <span>Full package details</span>
         <span
           aria-hidden
-          className="text-lg text-silver transition-transform group-open:rotate-45"
+          className="grid h-8 w-8 flex-none place-items-center rounded-full border border-silver/25 text-lg text-silver transition-transform group-open:rotate-45"
         >
           +
         </span>
       </summary>
-      <p className="pb-2 pt-2 text-sm leading-relaxed text-silver/80">
+      <div className="pb-2 pt-4 text-sm leading-relaxed text-silver/80">
         {children}
-      </p>
+      </div>
     </details>
   );
 }
@@ -205,72 +205,79 @@ export function Pricing() {
             </p>
           </Reveal>
 
-          <div className="grid gap-y-16 lg:grid-cols-3 lg:gap-y-0">
+          {/* Original boxed pricing-card layout */}
+          <div className="grid items-stretch gap-5 lg:grid-cols-3">
             {PACKAGES.map((p, i) => (
               <article
                 key={p.key}
-                aria-labelledby={`pkg-${p.key}`}
-                className={`grid gap-y-0 lg:row-span-6 lg:grid-rows-subgrid ${
-                  i > 0 ? "lg:border-l lg:border-silver/15 lg:pl-8" : ""
-                } ${i < 2 ? "lg:pr-8" : ""}`}
+                className={`grid grid-rows-[minmax(4.5rem,auto)_5.5rem_minmax(5rem,auto)_5rem_3rem_auto_1fr] rounded-[var(--radius-panel)] border p-6 sm:p-8 ${
+                  i === 1
+                    ? "relative border-cobalt/70 bg-cobalt/[0.07]"
+                    : "border-silver/15 bg-deep/45"
+                }`}
               >
-                <h3
-                  id={`pkg-${p.key}`}
-                  className="ed-h3 pb-6 text-[clamp(1.7rem,2.4vw,2.3rem)]"
-                >
+                <h3 className="h-display min-h-[4.5rem] text-2xl sm:text-3xl">
                   {p.name}
                 </h3>
 
-                <div className="pb-7">
-                  <p className="ed-note">{p.priceLabel}</p>
-                  <p className="mt-2 font-display text-[clamp(2rem,3vw,2.75rem)] font-extrabold leading-none tracking-tight text-ivory">
+                <div className="flex min-h-[5.5rem] flex-col justify-start">
+                  <p className="text-sm text-silver/70">{p.priceLabel}</p>
+                  <p className="mt-1 font-display text-4xl font-extrabold tracking-tight text-ivory">
                     {p.price}
                   </p>
                 </div>
 
-                <div className="mb-7 border-y border-silver/15 py-5">
-                  <p className="ed-note">Estimated delivery</p>
-                  <p className="mt-2 font-display text-2xl font-extrabold tracking-tight text-ivory">
+                <p className="mt-4 min-h-[5rem] text-sm leading-relaxed text-silver/80">
+                  {p.text}
+                </p>
+
+                <div className="flex min-h-[5rem] flex-col justify-center border-y border-silver/15 py-3">
+                  <p className="text-xs uppercase tracking-[0.14em] text-silver/70">
+                    Estimated delivery
+                  </p>
+                  <p className="mt-2 font-display text-xl font-extrabold tracking-tight text-ivory">
                     {DELIVERY[p.key].label}
                   </p>
                 </div>
 
-                <p className="ed-small pb-7">{p.text}</p>
+                <Link
+                  to="/contact"
+                  className={`btn mt-0 min-h-12 w-full self-start ${
+                    i === 1 ? "btn-primary" : "btn-ghost"
+                  }`}
+                >
+                  {p.cta} <Arrow />
+                </Link>
 
-                <div className="pb-8">
-                  <Link
-                    to="/contact"
-                    className={`btn w-full ${
-                      i === 1 ? "btn-primary" : "btn-ghost"
-                    }`}
-                  >
-                    {p.cta} <Arrow />
-                  </Link>
-                </div>
-
-                <div>
+                <div
+                  className={`mt-8 border-t pt-6 ${
+                    i === 1
+                      ? "border-cobalt/30"
+                      : "border-silver/15"
+                  }`}
+                >
                   <h4 className="font-display text-sm font-bold text-ivory">
                     {p.heading}
                   </h4>
 
-                  <ul className="mt-4 space-y-3 text-sm text-silver/85">
+                  <ul className="mt-4 grid grid-rows-7 gap-3 text-sm text-silver/85">
                     {p.items.map((x) => (
                       <li
                         key={x}
-                        className="flex items-start gap-3"
+                        className="flex min-h-9 items-start gap-3"
                       >
                         <span
                           aria-hidden
-                          className="mt-[0.7em] h-px w-3 flex-none bg-cobalt"
+                          className="mt-[0.65em] h-px w-3 flex-none bg-cobalt"
                         />
                         {x}
                       </li>
                     ))}
                   </ul>
+                </div>
 
-                  <div className="mt-7">
-                    <Details>{p.details}</Details>
-                  </div>
+                <div className="mt-7 self-end">
+                  <Details>{p.details}</Details>
                 </div>
               </article>
             ))}
@@ -307,9 +314,7 @@ export function Pricing() {
                 delay={i * 70}
                 className="grid grid-cols-[3rem_1fr] border-t border-silver/15 py-6 last:border-b"
               >
-                <span className="ed-index pt-1">
-                  0{i + 1}
-                </span>
+                <span className="ed-index pt-1">0{i + 1}</span>
                 <p className="text-[1.02rem] leading-relaxed text-silver/90">
                   {c}
                 </p>
@@ -467,9 +472,7 @@ export function Pricing() {
                 <h3 className="font-display text-xl font-extrabold tracking-tight text-ivory">
                   {title}
                 </h3>
-                <p className="ed-small mt-3 !text-silver/80">
-                  {body}
-                </p>
+                <p className="ed-small mt-3 !text-silver/80">{body}</p>
               </Reveal>
             ))}
           </div>
